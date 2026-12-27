@@ -1,64 +1,64 @@
 # HR System
 
-조직과 직원 정보를 관리하는 인사관리 시스템
+## 프로젝트 개요
 
-업무 기능부터 인증, 배포, 운영까지 직접 구축하는 개인 프로젝트
+React 학습하기 위해 시작한 개인 인사관리 프로젝트.
+조직·직원 관리 화면을 시작으로 인사발령, 근태, 휴가, 결재 기능을 구현하고, Spring Boot 기반 API와 인증, AWS 배포 환경까지 구축.
 
 ## 운영 목표
 
-- 실제 운영 가능한 인사관리 시스템 구축
+- 2026년 말까지 AWS에 첫 버전 배포 및 운영 시작
+- 실제 인사 업무에 활용할 수 있는 시스템 구축
 
-## 업무 기능
+## 업무 화면
 
-- 조직 트리 기반 부서 조회 및 선택
-- 직원 조회 및 상세 정보 관리
-- 부서·직원·기간별 검색
+| 메뉴 | 주요 기능 | 상태 |
+| --- | --- | --- |
+| 로그인 | 사용자 로그인 | 완료 |
+| 대시보드 | 대시보드 | 완료 |
+| 직원관리 | 직원 목록 조회, 등록 및 상세 정보 관리 | 완료 |
+| 조직관리 | 조직 트리 기반 부서 조회·선택 및 상세 정보 관리 | 완료 |
+| 인사발령 | 발령 내역 조회 및 등록 | 완료 |
+| 근태관리 | 근태 현황 조회, 출퇴근 등록 및 근무시간 표시 | 완료 |
+| 휴가관리 | 휴가 현황 조회 및 등록 | 완료 |
+| 결재관리 | 결재 목록, 상신함, 결재선 관리 | 완료 |
+| 시스템관리 | 역할·권한·메뉴·공통코드 관리 | 완료 |
 
-## 인증 고도화 계획
+## 인증
 
-- OAuth2 기반 로그인 적용
-- JWT Access Token과 Refresh Token 인증 흐름 완성
-- Access Token 만료 시 자동 재발급
-- 로그인 상태 유지
-- Redis 기반 Refresh Token 저장 및 만료 관리
+- Spring Security와 JWT Access Token 기반 인증
+- 로그인 시 Refresh Token 발급
+- Redis 기반 Refresh Token 저장 및 TTL을 통한 만료 관리
 
-## 배포 및 운영 계획
+## 배포 및 운영
 
-- Docker 기반 애플리케이션 컨테이너화
-- Kubernetes 기반 배포 및 실행 관리
-- AWS EC2 기반 서비스 운영
-- Amazon RDS 기반 PostgreSQL 운영
+- Docker Compose 기반 로컬 실행 환경 구성
+- Nginx 리버스 프록시 구성
+- 프론트엔드, 백엔드, Redis 간 Docker 네트워크 분리
+- AWS EC2에 Docker와 Docker Compose 설치
+- EC2에서 애플리케이션 빌드 및 컨테이너 기동 완료
+- EC2에서 실행 중인 애플리케이션과 Amazon RDS PostgreSQL 연동 확인
+- EC2 공인 IP를 통한 외부 접속 및 화면·API 동작 확인
+- 도메인 연결 및 HTTPS 적용
+- GitHub Actions 기반 배포 자동화
 
-## 현재 진행 상태
+## 남은 배포 작업
+- 
 
-- 직원·조직 조회 및 공통 검색 컴포넌트 개발 중
-- JWT Access Token 인증 적용
-- Refresh Token 생성 구현
-- Refresh Token 자동 재발급 및 Redis 연동 예정
+## 향후 과제
 
---------------------------------------------
+- OAuth2 로그인 연동
+- Kubernetes 기반 컨테이너 배포 및 운영 구성
 
-## 초기 목표 화면
+## 기술 스택
 
-- 로그인
-- 대시보드
-  - 관리자 대시보드
-  - 직원 대시보드
-- 직원관리
-- 조직관리
-- 인사발령
-- 근태관리
-  - 근태현황
-  - 출퇴근등록
-- 휴가관리
-- 결재관리
-  - 결재함
-  - 상신함
-- 시스템관리
-  - 역할관리
-  - 권한관리
-  - 메뉴관리
-  - 공통코드관리
+| 구분 | 기술 |
+| --- | --- |
+| Frontend | React, TypeScript, Vite, MUI, TanStack Query, Axios |
+| Backend | Java 17, Spring Boot, Spring Security, Spring Data JPA, JWT |
+| Data | PostgreSQL, Redis |
+| Infrastructure | Docker, Docker Compose, Nginx, AWS EC2, Amazon RDS |
+
 
 ## 공개 범위
 
