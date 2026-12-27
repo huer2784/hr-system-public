@@ -1,0 +1,3 @@
+Built-in image_gen tool. transparent_background: true.
+
+Create a polished compact editorial flat illustration for an HR employee attendance web dashboard. Depict office workers commuting into and out of a small modern office doorway, with one simple round clock as a supporting motif. Friendly professional appearance, clean geometric forms, restrained blue and teal accents, soft neutral clothing, subtle shading, no text, no letters, no logos. Wide landscape composition approximately 3:2, tightly arranged to remain readable when displayed at 240 by 140 pixels. Fully transparent background, isolated illustration with clean edges, generous clear margins. This is a decorative illustration asset, not a screenshot or UI mockup.

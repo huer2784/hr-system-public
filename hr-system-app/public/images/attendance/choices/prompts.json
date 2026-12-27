@@ -1,0 +1,31 @@
+{
+  "tool": "built-in image_gen",
+  "transparent_background": true,
+  "choices": [
+    {
+      "id": "01",
+      "label": "깔끔한 플랫",
+      "prompt": "Standalone decorative employee attendance illustration for an HR dashboard, exactly two adult office workers, one woman and one man. Panoramic 3:1 horizontal composition for a 450px wide and fixed 150px high panel. Full figures, heads and feet entirely visible, compact readable objects, comfortable breathing room. Blue, teal, and warm neutral palette. Actual transparent background outside subjects, designed to sit on a pale sky-blue gradient. No dark vignette or haze, no text, no lettering, no logos, no UI. Clean minimal flat vector-like illustration. Woman with shoulder bag and man with briefcase walking in opposite directions past a low wide office entrance, small round clock above. Simple elegant shapes, restrained shading and professional proportions."
+    },
+    {
+      "id": "02",
+      "label": "부드러운 파스텔",
+      "prompt": "Standalone decorative employee attendance illustration for an HR dashboard, exactly two adult office workers, one woman and one man. Panoramic 3:1 horizontal composition for a 450px wide and fixed 150px high panel. Full figures, heads and feet entirely visible, compact readable objects, comfortable breathing room. Blue, teal, and warm neutral palette. Actual transparent background outside subjects, designed to sit on a pale sky-blue gradient. No dark vignette or haze, no text, no lettering, no logos, no UI. Soft pastel storybook editorial illustration. Woman waving hello and man carrying a laptop bag at a small office doorway, rounded friendly shapes, delicate muted sky blue, mint and cream colors, subtle watercolor-like texture. Welcoming and calm."
+    },
+    {
+      "id": "03",
+      "label": "입체적인 3D",
+      "prompt": "Standalone decorative employee attendance illustration for an HR dashboard, exactly two adult office workers, one woman and one man. Panoramic 3:1 horizontal composition for a 450px wide and fixed 150px high panel. Full figures, heads and feet entirely visible, compact readable objects, comfortable breathing room. Blue, teal, and warm neutral palette. Actual transparent background outside subjects, designed to sit on a pale sky-blue gradient. No dark vignette or haze, no text, no lettering, no logos, no UI. Premium soft 3D clay illustration. Woman holding a tote and man holding a briefcase standing on either side of a compact office check-in gate, small floating round clock. Matte rounded materials, subtle realistic shadows, gentle blue mint cream palette, sophisticated friendly miniature characters."
+    },
+    {
+      "id": "04",
+      "label": "모던 라인",
+      "prompt": "Standalone decorative employee attendance illustration for an HR dashboard, exactly two adult office workers, one woman and one man. Panoramic 3:1 horizontal composition for a 450px wide and fixed 150px high panel. Full figures, heads and feet entirely visible, compact readable objects, comfortable breathing room. Blue, teal, and warm neutral palette. Actual transparent background outside subjects, designed to sit on a pale sky-blue gradient. No dark vignette or haze, no text, no lettering, no logos, no UI. Sophisticated modern editorial line-and-fill illustration with slim navy outlines, flat teal and blue accents. Woman checking a small card reader on one side, man departing with a bag on other side, compact abstract office doorway and clock. Airy, understated, architectural, no dense details."
+    },
+    {
+      "id": "05",
+      "label": "캐릭터 스타일",
+      "prompt": "Standalone decorative employee attendance illustration for an HR dashboard, exactly two adult office workers, one woman and one man. Panoramic 3:1 horizontal composition for a 450px wide and fixed 150px high panel. Full figures, heads and feet entirely visible, compact readable objects, comfortable breathing room. Blue, teal, and warm neutral palette. Actual transparent background outside subjects, designed to sit on a pale sky-blue gradient. No dark vignette or haze, no text, no lettering, no logos, no UI. Charming polished character illustration with slightly larger expressive heads and appealing cartoon features. A woman arriving with a shoulder bag and a smiling man waving goodbye with a briefcase, small low office entrance and small clock between them, blue and warm beige outfits, gentle dimensional shading."
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+services:
+  nginx:
+    image: nginx:alpine
+    environment:
+      NGINX_HOST: ${NGINX_HOST:?Set NGINX_HOST in hr-system-infra/.env}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+    # 선언A:선언B (선언A는 실제 EC2의 디렉토리이며 선언B인 도커 nginx 컨테이너에서 읽을 수 있도록 설정한다)
+      - ./nginx/default.conf.template:/etc/nginx/templates/default.conf.template:ro #ro: 읽기전용
+      - /etc/letsencrypt:/etc/letsencrypt:ro #ssl
+      - /var/www/certbot:/var/www/certbot:ro
+    depends_on:
+      - app
+      - api
+    networks:
+      - frontend-network
+      - backend-network
+
+  api:
+    build:
+      context: ../hr-system-api
+      dockerfile: dockerfile.api.dev
+    environment:
+      SPRING_PROFILES_ACTIVE: dev
+      SPRING_DATASOURCE_URL: ${DB_URL}
+      SPRING_DATASOURCE_USERNAME: ${DB_USERNAME}
+      SPRING_DATASOURCE_PASSWORD: ${DB_PASSWORD}
+      SPRING_DATA_REDIS_HOST: redis
+      SPRING_DATA_REDIS_PORT: "6379"
+      SPRING_DATA_REDIS_PASSWORD: ${REDIS_PASSWORD}
+      SERVER_FORWARD_HEADERS_STRATEGY: native
+    depends_on:
+      redis:
+        condition: service_healthy
+    networks:
+      - backend-network
+      - redis-network
+
+  app:
+    build:
+      context: ../hr-system-app
+      dockerfile: dockerfile.app.dev
+      args:
+        VITE_API_URL: ""
+    networks:
+      - frontend-network
+
+  redis:
+    image: redis:8
+    environment:
+      REDISCLI_AUTH: ${REDIS_PASSWORD}
+    command:
+      - redis-server
+      - --appendonly
+      - "yes"
+      - --requirepass
+      - ${REDIS_PASSWORD}
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "PING"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    networks:
+      - redis-network
+
+volumes:
+  redis-data:
+
+networks:
+  frontend-network:
+    driver: bridge
+
+  backend-network:
+    driver: bridge
+
+  redis-network:
+    driver: bridge
