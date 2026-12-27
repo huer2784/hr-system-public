@@ -67,6 +67,10 @@
 
 ## JWT 설정
 
-실행할 때 `JWT_SECRET` 환경변수를 직접 설정합니다. Docker Compose를 사용하는 경우 `hr-system-infra/.env`에 `JWT_SECRET` 값을 추가하고, `compose.yml`의 `api.environment`에 아래 설정을 추가해 API 컨테이너에 전달합니다.
+실행할 때 `JWT_SECRET` 환경변수를 직접 설정합니다. 
+
+Docker Compose를 사용하는 경우 `hr-system-infra/.env`에 `JWT_SECRET` 값을 추가하고, `compose.yml`의 `api.environment`에 아래 설정을 추가해 API 컨테이너에 전달합니다.
+
+Local 에서 사용하시는 경우 application-local.properties 에 app.jwt-secret 값으로 추가하여 진행합니다.
 
 JWT 시크릿은 `hr-system-api`에서 `KeyMakerTest`의 `Base64keyMaker` 테스트를 실행해 생성할 수 있습니다. 출력된 Base64 문자열을 `JWT_SECRET` 값으로 설정합니다.
